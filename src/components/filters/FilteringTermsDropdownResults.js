@@ -9,6 +9,7 @@ import {
   handleFilterSelection,
   getDisplayLabelAndScope,
   ensureColonSeparator,
+  parseOmopConceptId,
 } from "../common/filteringTermsHelpers";
 
 const FilteringTermsDropdownResults = ({ searchInput, onCloseDropdown }) => {
@@ -57,6 +58,30 @@ const FilteringTermsDropdownResults = ({ searchInput, onCloseDropdown }) => {
 
   if (searchInput.trim().length === 0) return null;
 
+  const omopConceptId = parseOmopConceptId(searchInput);
+
+  const addOmopConceptFilter = () => {
+    setSelectedFilter((prev) =>
+      handleFilterSelection({
+        item: {
+          key: omopConceptId,
+          label: omopConceptId,
+          type: "ontology",
+          scope: null,
+          scopes: [],
+        },
+        prevFilters: prev,
+        setMessage,
+        onSuccess: onCloseDropdown,
+      })
+    );
+  };
+
+  const itemTextSx = {
+    fontSize: "12px",
+    fontFamily: '"Open Sans", sans-serif',
+  };
+
   return (
     <Box
       ref={containerRef}
@@ -85,6 +110,26 @@ const FilteringTermsDropdownResults = ({ searchInput, onCloseDropdown }) => {
           </Box>
         )}
         <List disablePadding>
+          {omopConceptId && (
+            <ListItem
+              onClick={addOmopConceptFilter}
+              sx={{
+                display: "flex",
+                justifyContent: "space-between",
+                alignItems: "center",
+                borderBottom: "1px solid #E0E0E0",
+                px: 2,
+                py: 1,
+                cursor: "pointer",
+              }}
+            >
+              <Box sx={{ ...itemTextSx, color: "#000" }}>
+                Search OMOP concept ID{" "}
+                <b>{omopConceptId.slice("OMOP:".length)}</b> in all beacons
+              </Box>
+              <Box sx={{ ...itemTextSx, color: "#666" }}>{omopConceptId}</Box>
+            </ListItem>
+          )}
           {filtering ? (
             <Box sx={{ p: 3, pt: 0 }}>
               <Loader
@@ -159,7 +204,7 @@ const FilteringTermsDropdownResults = ({ searchInput, onCloseDropdown }) => {
                 </ListItem>
               );
             })
-          ) : (
+          ) : omopConceptId ? null : (
             <Box sx={{ p: 2 }}>
               <CommonMessage text={COMMON_MESSAGES.noMatch} type="error" />
             </Box>

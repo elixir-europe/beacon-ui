@@ -17,6 +17,15 @@ export function ensureColonSeparator(id) {
   return vocab ? `${vocab}:${id.slice(vocab.length)}` : id;
 }
 
+// Detects a free-text OMOP concept_id typed in the search bar ("8532",
+// "OMOP:8532", "omop 8532") and returns the filter id the OMOP API expects
+// ("OMOP:8532"), or null. Lets users query by concept_id even when the term
+// is not in /filtering_terms (the network aggregator drops `omop_id`).
+export function parseOmopConceptId(input) {
+  const match = String(input || "").trim().match(/^(?:omop\s*:?\s*)?(\d+)$/i);
+  return match ? `OMOP:${match[1]}` : null;
+}
+
 export function assignDefaultScopesToTerms(
   terms,
   defaultScope,
