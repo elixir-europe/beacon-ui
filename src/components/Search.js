@@ -476,11 +476,13 @@ export default function Search({
         ) : null}
 
         <Box sx={{ display: "flex", alignItems: "center", mb: 2, mt: 4 }}>
-          {isSingleNonGenomic ? (
+          {/* Without a genomic search bar, don't mention it */}
+          {isSingleNonGenomic || !hasGenomic ? (
             <Typography
               variant="body1"
               sx={{ fontFamily: '"Open Sans", sans-serif', fontSize: "14px" }}
             >
+              {isSingleEntryType ? "" : "2. "}
               Add the <b>Filtering Terms</b> you need for your search:
             </Typography>
           ) : (
