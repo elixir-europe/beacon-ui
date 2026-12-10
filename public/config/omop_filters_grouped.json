@@ -632,10 +632,10 @@
           "ui_type": "range"
         },
         {
-          "concept_id": "14682-9",
-          "code": "LOINC:14682-9",
+          "concept_id": 3016723,
+          "code": "LOINC:2160-0",
           "vocabulary": "LOINC",
-          "label": "Creatinine [Moles/volume] in Serum or Plasma",
+          "label": "Creatinine [Mass/volume] in Serum or Plasma",
           "ui_type": "range"
         },
         {
