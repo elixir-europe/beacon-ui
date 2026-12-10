@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { BrowserRouter as Router } from "react-router-dom";
 import { CssBaseline, Box } from "@mui/material";
 
@@ -17,6 +17,12 @@ export default function App() {
   const LOGOS = UI.logos ?? {};
 
   const navItems = useNavItems(CFG);
+
+  // Browser tab title follows ui.title from config.json (index.html only
+  // provides the fallback shown before the config is loaded).
+  useEffect(() => {
+    if (UI.title) document.title = UI.title;
+  }, [UI.title]);
 
   return (
       <SelectedEntryProvider>
@@ -41,7 +47,7 @@ export default function App() {
                 />
               </Box>
 
-              <Footer navItems={navItems} />
+              <Footer />
             </Box>
           </AuthGate>
         </Router>

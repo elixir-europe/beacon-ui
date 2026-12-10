@@ -14,7 +14,132 @@ import {
 } from "@mui/material";
 import LaunchIcon from "@mui/icons-material/Launch";
 
+// About page. If config.json defines `ui.about` (same shape as the EGA Beacon
+// Template UI 2.0: logos, descriptions, fundingOrgs), that content is shown.
+// Otherwise, falls back to the service information from the API `/info`.
 export default function About() {
+  const about = window.CONFIG?.ui?.about;
+  const hasConfigContent =
+    about &&
+    (about.logos?.length > 0 ||
+      about.descriptions?.length > 0 ||
+      about.fundingOrgs?.length > 0);
+
+  return hasConfigContent ? <ConfigAbout about={about} /> : <InfoAbout />;
+}
+
+const isLogoPath = (logo) => typeof logo === "string" && logo.trim() !== "";
+
+function ConfigAbout({ about }) {
+  const UI = window.CONFIG?.ui || {};
+  const primary = UI.colors?.primary || "#3176B1";
+
+  const logos = (about.logos || []).filter(isLogoPath);
+  // Paragraphs come from config.json (controlled by the deployer) and may
+  // contain simple HTML such as <b> or links.
+  const descriptions = about.descriptions || [];
+  const fundingOrgs = about.fundingOrgs || [];
+
+  const sectionTitleSx = { fontWeight: 700, fontSize: "16px", color: primary };
+  const hideBrokenImage = (e) => {
+    e.currentTarget.style.display = "none";
+  };
+
+  return (
+    <Box
+      sx={{
+        mt: 5,
+        mb: 5,
+        p: "2rem",
+        pt: 7,
+        display: "flex",
+        justifyContent: "center",
+        backgroundColor: "white",
+        borderRadius: 3,
+      }}
+    >
+      <Box sx={{ width: { xs: "100%", md: "80%" } }}>
+        <Typography variant="h5" sx={sectionTitleSx}>
+          About
+        </Typography>
+
+        {logos.length > 0 && (
+          <Box
+            sx={{
+              display: "flex",
+              justifyContent: "flex-end",
+              alignItems: "center",
+              flexWrap: "wrap",
+              gap: 2,
+              mt: 2,
+              mb: 3,
+            }}
+          >
+            {logos.map((logo, index) => (
+              <Box
+                key={`about-logo-${index}`}
+                component="img"
+                src={logo}
+                alt={`About logo ${index + 1}`}
+                sx={{ maxWidth: "120px", maxHeight: "55px", objectFit: "contain" }}
+                onError={hideBrokenImage}
+              />
+            ))}
+          </Box>
+        )}
+
+        {descriptions.map((text, index) => (
+          <Typography
+            key={`about-description-${index}`}
+            sx={{
+              fontWeight: 400,
+              fontSize: "14px",
+              mb: 2,
+              textAlign: "justify",
+              "& b, & strong": { color: primary, fontWeight: 700 },
+              "& a": { color: primary },
+            }}
+            dangerouslySetInnerHTML={{ __html: text }}
+          />
+        ))}
+
+        {fundingOrgs.map((org, orgIndex) => (
+          <Box key={`funding-org-${orgIndex}`}>
+            {org.title && (
+              <Typography variant="h5" sx={{ ...sectionTitleSx, mt: 6 }}>
+                {org.title}
+              </Typography>
+            )}
+            <Box
+              sx={{
+                display: "flex",
+                justifyContent: "center",
+                alignItems: "center",
+                flexWrap: "wrap",
+                gap: { xs: 4, md: 8, lg: 14 },
+                mt: 2,
+                mb: 3,
+              }}
+            >
+              {(org.logos || []).filter(isLogoPath).map((logo, index) => (
+                <Box
+                  key={`funding-logo-${orgIndex}-${index}`}
+                  component="img"
+                  src={logo}
+                  alt={`${org.title || "Funding organization"} logo ${index + 1}`}
+                  sx={{ maxWidth: "150px", maxHeight: "55px", objectFit: "contain" }}
+                  onError={hideBrokenImage}
+                />
+              ))}
+            </Box>
+          </Box>
+        ))}
+      </Box>
+    </Box>
+  );
+}
+
+function InfoAbout() {
   const [data, setData] = useState(null);
   const [err, setErr] = useState(null);
   const [loading, setLoading] = useState(true);

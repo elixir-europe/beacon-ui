@@ -1,10 +1,10 @@
 import { Box, Typography, Link as MuiLink } from "@mui/material";
-import { Link as RouterLink } from "react-router-dom";
 import maingrey from "../assets/logos/maingrey.svg";
 import crg from "../assets/logos/crg.svg";
 import bsc from "../assets/logos/bsc.png";
 
-export default function Footer({ navItems }) {
+// Navigation links (Network Members, About, Contact) live only in the navbar.
+export default function Footer() {
   return (
     <Box
       component="footer"
@@ -78,51 +78,6 @@ export default function Footer({ navItems }) {
           >
             <img src={crg} alt="CRG Logo" style={{ height: 34 }} />
           </MuiLink>
-        </Box>
-
-        <Box sx={{ display: "flex", gap: 2 }}>
-          {navItems
-            .filter((item) => item.label && item.label.trim() !== "")
-            .map((item) =>
-              item.url && item.url.startsWith("http") ? (
-                <MuiLink
-                  key={item.label}
-                  href={item.url}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  underline="none"
-                  sx={{
-                    fontFamily: '"Open Sans", sans-serif',
-                    fontSize: "14px",
-                    "@media (max-width: 452px)": {
-                      fontSize: "12px",
-                    },
-                    color: "#333",
-                    "&:hover": { textDecoration: "underline" },
-                  }}
-                >
-                  {item.label}
-                </MuiLink>
-              ) : (
-                <MuiLink
-                  key={item.label}
-                  component={RouterLink}
-                  to={item.url}
-                  underline="none"
-                  sx={{
-                    fontFamily: '"Open Sans", sans-serif',
-                    fontSize: "14px",
-                    "@media (max-width: 452px)": {
-                      fontSize: "12px",
-                    },
-                    color: "#333",
-                    "&:hover": { textDecoration: "underline" },
-                  }}
-                >
-                  {item.label}
-                </MuiLink>
-              )
-            )}
         </Box>
       </Box>
     </Box>

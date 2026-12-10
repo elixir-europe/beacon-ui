@@ -21,7 +21,8 @@ import {
   DialogTitle,
   DialogActions,
   DialogContent,
-  DialogContentText
+  DialogContentText,
+  Divider
 } from "@mui/material";
 import MenuIcon from "@mui/icons-material/Menu";
 import PropTypes from "prop-types";
@@ -195,6 +196,19 @@ export default function Navbar({ title, main, navItems }) {
                 )
               )}
 
+              {/* Visual separator: login/user menu is not a navigation page */}
+              {hasItems && (
+                <Box
+                  aria-hidden="true"
+                  sx={{
+                    alignSelf: "center",
+                    height: "24px",
+                    borderLeft: "1px solid rgba(255, 255, 255, 0.5)",
+                    mx: 1,
+                  }}
+                />
+              )}
+
               {isLogged ? (
                 <>
                   <IconButton
@@ -264,7 +278,7 @@ export default function Navbar({ title, main, navItems }) {
                 </>
               ) : (
                 <Button onClick={startLogin} sx={{ ...textStyle, textTransform: "none" }}>
-                  LogIn
+                  Log in
                 </Button>
               )}
             </Box>
@@ -322,6 +336,8 @@ export default function Navbar({ title, main, navItems }) {
               )}
             </ListItem>
           ))}
+
+          {hasItems && <Divider sx={{ my: 1 }} />}
 
           <ListItem disablePadding>
             {isLogged ? (
