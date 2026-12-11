@@ -23,6 +23,13 @@
           "ui_type": "range"
         },
         {
+          "concept_id": 40771922,
+          "code": "LOINC:69405-9",
+          "vocabulary": "LOINC",
+          "label": "Glomerular filtration rate [Volume Rate/Area] in Serum, Plasma or Blood by based on 1.73 sq M",
+          "ui_type": "range"
+        },
+        {
           "concept_id": "2339-0",
           "code": "LOINC:2339-0",
           "vocabulary": "LOINC",
